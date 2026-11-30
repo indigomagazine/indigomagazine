@@ -12,15 +12,19 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@sanity/client": "^8.17.0",
+    "@sanity/vision": "^6.25.0",
     "@tailwindcss/cli": "^4.2.2",
     "@tailwindcss/vite": "^4.1.13",
     "@tanstack/react-router": "^1.132.2",
     "@tanstack/react-router-devtools": "^1.132.2",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-ga4": "^2.1.0",
     "react-router-dom": "^7.11.0",
     "react-unity-webgl": "^10.2.0",
+    "sanity": "^6.25.0",
+    "styled-components": "^6.7.0",
     "tailwindcss": "^4.1.13"
   },
   "devDependencies": {

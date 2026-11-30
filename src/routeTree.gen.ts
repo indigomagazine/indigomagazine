@@ -19,6 +19,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArticlesIndexRouteImport } from './routes/articles/index'
 import { Route as IssuesIndexRouteImport } from './routes/Issues/index'
+import { Route as StudioSplatRouteImport } from './routes/studio.$'
 import { Route as SlideshowSlugRouteImport } from './routes/slideshow/$slug'
 import { Route as DevVictorianRouteImport } from './routes/dev/victorian'
 import { Route as DevRuminatingchimeraRouteImport } from './routes/dev/ruminatingchimera'
@@ -95,6 +96,11 @@ const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
 const IssuesIndexRoute = IssuesIndexRouteImport.update({
   id: '/Issues/',
   path: '/Issues/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioSplatRoute = StudioSplatRouteImport.update({
+  id: '/studio/$',
+  path: '/studio/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SlideshowSlugRoute = SlideshowSlugRouteImport.update({
@@ -257,6 +263,7 @@ export interface FileRoutesByFullPath {
   '/dev/ruminatingchimera': typeof DevRuminatingchimeraRoute
   '/dev/victorian': typeof DevVictorianRoute
   '/slideshow/$slug': typeof SlideshowSlugRoute
+  '/studio/$': typeof StudioSplatRoute
   '/Issues': typeof IssuesIndexRoute
   '/articles': typeof ArticlesIndexRoute
   '/Issues/andscene/alley': typeof IssuesAndsceneAlleyRoute
@@ -294,6 +301,7 @@ export interface FileRoutesByTo {
   '/dev/ruminatingchimera': typeof DevRuminatingchimeraRoute
   '/dev/victorian': typeof DevVictorianRoute
   '/slideshow/$slug': typeof SlideshowSlugRoute
+  '/studio/$': typeof StudioSplatRoute
   '/Issues': typeof IssuesIndexRoute
   '/articles': typeof ArticlesIndexRoute
   '/Issues/andscene/alley': typeof IssuesAndsceneAlleyRoute
@@ -334,6 +342,7 @@ export interface FileRoutesById {
   '/dev/ruminatingchimera': typeof DevRuminatingchimeraRoute
   '/dev/victorian': typeof DevVictorianRoute
   '/slideshow/$slug': typeof SlideshowSlugRoute
+  '/studio/$': typeof StudioSplatRoute
   '/Issues/': typeof IssuesIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/Issues/andscene/alley': typeof IssuesAndsceneAlleyRoute
@@ -375,6 +384,7 @@ export interface FileRouteTypes {
     | '/dev/ruminatingchimera'
     | '/dev/victorian'
     | '/slideshow/$slug'
+    | '/studio/$'
     | '/Issues'
     | '/articles'
     | '/Issues/andscene/alley'
@@ -412,6 +422,7 @@ export interface FileRouteTypes {
     | '/dev/ruminatingchimera'
     | '/dev/victorian'
     | '/slideshow/$slug'
+    | '/studio/$'
     | '/Issues'
     | '/articles'
     | '/Issues/andscene/alley'
@@ -451,6 +462,7 @@ export interface FileRouteTypes {
     | '/dev/ruminatingchimera'
     | '/dev/victorian'
     | '/slideshow/$slug'
+    | '/studio/$'
     | '/Issues/'
     | '/articles/'
     | '/Issues/andscene/alley'
@@ -490,6 +502,7 @@ export interface RootRouteChildren {
   ArticlesArticleSlugRoute: typeof ArticlesArticleSlugRoute
   DevRuminatingchimeraRoute: typeof DevRuminatingchimeraRoute
   DevVictorianRoute: typeof DevVictorianRoute
+  StudioSplatRoute: typeof StudioSplatRoute
   IssuesIndexRoute: typeof IssuesIndexRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
 }
@@ -564,6 +577,13 @@ declare module '@tanstack/react-router' {
       path: '/Issues'
       fullPath: '/Issues'
       preLoaderRoute: typeof IssuesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studio/$': {
+      id: '/studio/$'
+      path: '/studio/$'
+      fullPath: '/studio/$'
+      preLoaderRoute: typeof StudioSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/slideshow/$slug': {
@@ -843,6 +863,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesArticleSlugRoute: ArticlesArticleSlugRoute,
   DevRuminatingchimeraRoute: DevRuminatingchimeraRoute,
   DevVictorianRoute: DevVictorianRoute,
+  StudioSplatRoute: StudioSplatRoute,
   IssuesIndexRoute: IssuesIndexRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
 }
