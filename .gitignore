@@ -10,7 +10,15 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.env
+.env.*
+!.env.example
 *.local
+
+# Local media staging (uploaded to Cloudflare R2 via pnpm upload:media)
+media-upload/*
+!media-upload/.gitkeep
+!media-upload/README.md
 
 # Editor directories and files
 .vscode/*

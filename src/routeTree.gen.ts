@@ -27,8 +27,10 @@ import { Route as IssuesSerialRouteImport } from './routes/Issues/serial'
 import { Route as IssuesReminiscenceRouteImport } from './routes/Issues/reminiscence'
 import { Route as IssuesNotRouteImport } from './routes/Issues/not'
 import { Route as IssuesKismetRouteImport } from './routes/Issues/kismet'
+import { Route as IssuesGenesisRouteImport } from './routes/Issues/genesis'
 import { Route as IssuesAndsceneRouteImport } from './routes/Issues/andscene'
 import { Route as IssuesSerialIndexRouteImport } from './routes/Issues/serial/index'
+import { Route as IssuesGenesisIndexRouteImport } from './routes/Issues/genesis/index'
 import { Route as IssuesAndsceneIndexRouteImport } from './routes/Issues/andscene/index'
 import { Route as IssuesSerialYoucantwisttimeRouteImport } from './routes/Issues/serial/youcantwisttime'
 import { Route as IssuesSerialWesternRouteImport } from './routes/Issues/serial/western'
@@ -39,6 +41,8 @@ import { Route as IssuesSerialIndigoosRouteImport } from './routes/Issues/serial
 import { Route as IssuesSerialIloveshoppingRouteImport } from './routes/Issues/serial/iloveshopping'
 import { Route as IssuesSerialCovetRouteImport } from './routes/Issues/serial/covet'
 import { Route as IssuesSerialAnumberoutofplaceRouteImport } from './routes/Issues/serial/anumberoutofplace'
+import { Route as IssuesGenesisUltimaRouteImport } from './routes/Issues/genesis/ultima'
+import { Route as IssuesGenesisGenesisArticleRouteImport } from './routes/Issues/genesis/genesisArticle'
 import { Route as IssuesAndsceneUnboxedRouteImport } from './routes/Issues/andscene/unboxed'
 import { Route as IssuesAndsceneRuminatingchimeraRouteImport } from './routes/Issues/andscene/ruminatingchimera'
 import { Route as IssuesAndscenePostOfficeRouteImport } from './routes/Issues/andscene/post-office'
@@ -137,6 +141,11 @@ const IssuesKismetRoute = IssuesKismetRouteImport.update({
   path: '/Issues/kismet',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IssuesGenesisRoute = IssuesGenesisRouteImport.update({
+  id: '/Issues/genesis',
+  path: '/Issues/genesis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IssuesAndsceneRoute = IssuesAndsceneRouteImport.update({
   id: '/Issues/andscene',
   path: '/Issues/andscene',
@@ -146,6 +155,11 @@ const IssuesSerialIndexRoute = IssuesSerialIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => IssuesSerialRoute,
+} as any)
+const IssuesGenesisIndexRoute = IssuesGenesisIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => IssuesGenesisRoute,
 } as any)
 const IssuesAndsceneIndexRoute = IssuesAndsceneIndexRouteImport.update({
   id: '/',
@@ -201,6 +215,17 @@ const IssuesSerialAnumberoutofplaceRoute =
     path: '/anumberoutofplace',
     getParentRoute: () => IssuesSerialRoute,
   } as any)
+const IssuesGenesisUltimaRoute = IssuesGenesisUltimaRouteImport.update({
+  id: '/ultima',
+  path: '/ultima',
+  getParentRoute: () => IssuesGenesisRoute,
+} as any)
+const IssuesGenesisGenesisArticleRoute =
+  IssuesGenesisGenesisArticleRouteImport.update({
+    id: '/genesisArticle',
+    path: '/genesisArticle',
+    getParentRoute: () => IssuesGenesisRoute,
+  } as any)
 const IssuesAndsceneUnboxedRoute = IssuesAndsceneUnboxedRouteImport.update({
   id: '/unboxed',
   path: '/unboxed',
@@ -249,6 +274,7 @@ export interface FileRoutesByFullPath {
   '/slideshow': typeof SlideshowRouteWithChildren
   '/visual-arts': typeof VisualArtsRoute
   '/Issues/andscene': typeof IssuesAndsceneRouteWithChildren
+  '/Issues/genesis': typeof IssuesGenesisRouteWithChildren
   '/Issues/kismet': typeof IssuesKismetRoute
   '/Issues/not': typeof IssuesNotRoute
   '/Issues/reminiscence': typeof IssuesReminiscenceRoute
@@ -266,6 +292,8 @@ export interface FileRoutesByFullPath {
   '/Issues/andscene/post-office': typeof IssuesAndscenePostOfficeRoute
   '/Issues/andscene/ruminatingchimera': typeof IssuesAndsceneRuminatingchimeraRoute
   '/Issues/andscene/unboxed': typeof IssuesAndsceneUnboxedRoute
+  '/Issues/genesis/genesisArticle': typeof IssuesGenesisGenesisArticleRoute
+  '/Issues/genesis/ultima': typeof IssuesGenesisUltimaRoute
   '/Issues/serial/anumberoutofplace': typeof IssuesSerialAnumberoutofplaceRoute
   '/Issues/serial/covet': typeof IssuesSerialCovetRoute
   '/Issues/serial/iloveshopping': typeof IssuesSerialIloveshoppingRoute
@@ -276,6 +304,7 @@ export interface FileRoutesByFullPath {
   '/Issues/serial/western': typeof IssuesSerialWesternRoute
   '/Issues/serial/youcantwisttime': typeof IssuesSerialYoucantwisttimeRoute
   '/Issues/andscene/': typeof IssuesAndsceneIndexRoute
+  '/Issues/genesis/': typeof IssuesGenesisIndexRoute
   '/Issues/serial/': typeof IssuesSerialIndexRoute
 }
 export interface FileRoutesByTo {
@@ -303,6 +332,8 @@ export interface FileRoutesByTo {
   '/Issues/andscene/post-office': typeof IssuesAndscenePostOfficeRoute
   '/Issues/andscene/ruminatingchimera': typeof IssuesAndsceneRuminatingchimeraRoute
   '/Issues/andscene/unboxed': typeof IssuesAndsceneUnboxedRoute
+  '/Issues/genesis/genesisArticle': typeof IssuesGenesisGenesisArticleRoute
+  '/Issues/genesis/ultima': typeof IssuesGenesisUltimaRoute
   '/Issues/serial/anumberoutofplace': typeof IssuesSerialAnumberoutofplaceRoute
   '/Issues/serial/covet': typeof IssuesSerialCovetRoute
   '/Issues/serial/iloveshopping': typeof IssuesSerialIloveshoppingRoute
@@ -313,6 +344,7 @@ export interface FileRoutesByTo {
   '/Issues/serial/western': typeof IssuesSerialWesternRoute
   '/Issues/serial/youcantwisttime': typeof IssuesSerialYoucantwisttimeRoute
   '/Issues/andscene': typeof IssuesAndsceneIndexRoute
+  '/Issues/genesis': typeof IssuesGenesisIndexRoute
   '/Issues/serial': typeof IssuesSerialIndexRoute
 }
 export interface FileRoutesById {
@@ -326,6 +358,7 @@ export interface FileRoutesById {
   '/slideshow': typeof SlideshowRouteWithChildren
   '/visual-arts': typeof VisualArtsRoute
   '/Issues/andscene': typeof IssuesAndsceneRouteWithChildren
+  '/Issues/genesis': typeof IssuesGenesisRouteWithChildren
   '/Issues/kismet': typeof IssuesKismetRoute
   '/Issues/not': typeof IssuesNotRoute
   '/Issues/reminiscence': typeof IssuesReminiscenceRoute
@@ -343,6 +376,8 @@ export interface FileRoutesById {
   '/Issues/andscene/post-office': typeof IssuesAndscenePostOfficeRoute
   '/Issues/andscene/ruminatingchimera': typeof IssuesAndsceneRuminatingchimeraRoute
   '/Issues/andscene/unboxed': typeof IssuesAndsceneUnboxedRoute
+  '/Issues/genesis/genesisArticle': typeof IssuesGenesisGenesisArticleRoute
+  '/Issues/genesis/ultima': typeof IssuesGenesisUltimaRoute
   '/Issues/serial/anumberoutofplace': typeof IssuesSerialAnumberoutofplaceRoute
   '/Issues/serial/covet': typeof IssuesSerialCovetRoute
   '/Issues/serial/iloveshopping': typeof IssuesSerialIloveshoppingRoute
@@ -353,6 +388,7 @@ export interface FileRoutesById {
   '/Issues/serial/western': typeof IssuesSerialWesternRoute
   '/Issues/serial/youcantwisttime': typeof IssuesSerialYoucantwisttimeRoute
   '/Issues/andscene/': typeof IssuesAndsceneIndexRoute
+  '/Issues/genesis/': typeof IssuesGenesisIndexRoute
   '/Issues/serial/': typeof IssuesSerialIndexRoute
 }
 export interface FileRouteTypes {
@@ -367,6 +403,7 @@ export interface FileRouteTypes {
     | '/slideshow'
     | '/visual-arts'
     | '/Issues/andscene'
+    | '/Issues/genesis'
     | '/Issues/kismet'
     | '/Issues/not'
     | '/Issues/reminiscence'
@@ -384,6 +421,8 @@ export interface FileRouteTypes {
     | '/Issues/andscene/post-office'
     | '/Issues/andscene/ruminatingchimera'
     | '/Issues/andscene/unboxed'
+    | '/Issues/genesis/genesisArticle'
+    | '/Issues/genesis/ultima'
     | '/Issues/serial/anumberoutofplace'
     | '/Issues/serial/covet'
     | '/Issues/serial/iloveshopping'
@@ -394,6 +433,7 @@ export interface FileRouteTypes {
     | '/Issues/serial/western'
     | '/Issues/serial/youcantwisttime'
     | '/Issues/andscene/'
+    | '/Issues/genesis/'
     | '/Issues/serial/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -421,6 +461,8 @@ export interface FileRouteTypes {
     | '/Issues/andscene/post-office'
     | '/Issues/andscene/ruminatingchimera'
     | '/Issues/andscene/unboxed'
+    | '/Issues/genesis/genesisArticle'
+    | '/Issues/genesis/ultima'
     | '/Issues/serial/anumberoutofplace'
     | '/Issues/serial/covet'
     | '/Issues/serial/iloveshopping'
@@ -431,6 +473,7 @@ export interface FileRouteTypes {
     | '/Issues/serial/western'
     | '/Issues/serial/youcantwisttime'
     | '/Issues/andscene'
+    | '/Issues/genesis'
     | '/Issues/serial'
   id:
     | '__root__'
@@ -443,6 +486,7 @@ export interface FileRouteTypes {
     | '/slideshow'
     | '/visual-arts'
     | '/Issues/andscene'
+    | '/Issues/genesis'
     | '/Issues/kismet'
     | '/Issues/not'
     | '/Issues/reminiscence'
@@ -460,6 +504,8 @@ export interface FileRouteTypes {
     | '/Issues/andscene/post-office'
     | '/Issues/andscene/ruminatingchimera'
     | '/Issues/andscene/unboxed'
+    | '/Issues/genesis/genesisArticle'
+    | '/Issues/genesis/ultima'
     | '/Issues/serial/anumberoutofplace'
     | '/Issues/serial/covet'
     | '/Issues/serial/iloveshopping'
@@ -470,6 +516,7 @@ export interface FileRouteTypes {
     | '/Issues/serial/western'
     | '/Issues/serial/youcantwisttime'
     | '/Issues/andscene/'
+    | '/Issues/genesis/'
     | '/Issues/serial/'
   fileRoutesById: FileRoutesById
 }
@@ -483,6 +530,7 @@ export interface RootRouteChildren {
   SlideshowRoute: typeof SlideshowRouteWithChildren
   VisualArtsRoute: typeof VisualArtsRoute
   IssuesAndsceneRoute: typeof IssuesAndsceneRouteWithChildren
+  IssuesGenesisRoute: typeof IssuesGenesisRouteWithChildren
   IssuesKismetRoute: typeof IssuesKismetRoute
   IssuesNotRoute: typeof IssuesNotRoute
   IssuesReminiscenceRoute: typeof IssuesReminiscenceRoute
@@ -622,6 +670,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IssuesKismetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/Issues/genesis': {
+      id: '/Issues/genesis'
+      path: '/Issues/genesis'
+      fullPath: '/Issues/genesis'
+      preLoaderRoute: typeof IssuesGenesisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/Issues/andscene': {
       id: '/Issues/andscene'
       path: '/Issues/andscene'
@@ -635,6 +690,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/Issues/serial/'
       preLoaderRoute: typeof IssuesSerialIndexRouteImport
       parentRoute: typeof IssuesSerialRoute
+    }
+    '/Issues/genesis/': {
+      id: '/Issues/genesis/'
+      path: '/'
+      fullPath: '/Issues/genesis/'
+      preLoaderRoute: typeof IssuesGenesisIndexRouteImport
+      parentRoute: typeof IssuesGenesisRoute
     }
     '/Issues/andscene/': {
       id: '/Issues/andscene/'
@@ -705,6 +767,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/Issues/serial/anumberoutofplace'
       preLoaderRoute: typeof IssuesSerialAnumberoutofplaceRouteImport
       parentRoute: typeof IssuesSerialRoute
+    }
+    '/Issues/genesis/ultima': {
+      id: '/Issues/genesis/ultima'
+      path: '/ultima'
+      fullPath: '/Issues/genesis/ultima'
+      preLoaderRoute: typeof IssuesGenesisUltimaRouteImport
+      parentRoute: typeof IssuesGenesisRoute
+    }
+    '/Issues/genesis/genesisArticle': {
+      id: '/Issues/genesis/genesisArticle'
+      path: '/genesisArticle'
+      fullPath: '/Issues/genesis/genesisArticle'
+      preLoaderRoute: typeof IssuesGenesisGenesisArticleRouteImport
+      parentRoute: typeof IssuesGenesisRoute
     }
     '/Issues/andscene/unboxed': {
       id: '/Issues/andscene/unboxed'
@@ -796,6 +872,22 @@ const IssuesAndsceneRouteWithChildren = IssuesAndsceneRoute._addFileChildren(
   IssuesAndsceneRouteChildren,
 )
 
+interface IssuesGenesisRouteChildren {
+  IssuesGenesisGenesisArticleRoute: typeof IssuesGenesisGenesisArticleRoute
+  IssuesGenesisUltimaRoute: typeof IssuesGenesisUltimaRoute
+  IssuesGenesisIndexRoute: typeof IssuesGenesisIndexRoute
+}
+
+const IssuesGenesisRouteChildren: IssuesGenesisRouteChildren = {
+  IssuesGenesisGenesisArticleRoute: IssuesGenesisGenesisArticleRoute,
+  IssuesGenesisUltimaRoute: IssuesGenesisUltimaRoute,
+  IssuesGenesisIndexRoute: IssuesGenesisIndexRoute,
+}
+
+const IssuesGenesisRouteWithChildren = IssuesGenesisRoute._addFileChildren(
+  IssuesGenesisRouteChildren,
+)
+
 interface IssuesSerialRouteChildren {
   IssuesSerialAnumberoutofplaceRoute: typeof IssuesSerialAnumberoutofplaceRoute
   IssuesSerialCovetRoute: typeof IssuesSerialCovetRoute
@@ -836,6 +928,7 @@ const rootRouteChildren: RootRouteChildren = {
   SlideshowRoute: SlideshowRouteWithChildren,
   VisualArtsRoute: VisualArtsRoute,
   IssuesAndsceneRoute: IssuesAndsceneRouteWithChildren,
+  IssuesGenesisRoute: IssuesGenesisRouteWithChildren,
   IssuesKismetRoute: IssuesKismetRoute,
   IssuesNotRoute: IssuesNotRoute,
   IssuesReminiscenceRoute: IssuesReminiscenceRoute,
