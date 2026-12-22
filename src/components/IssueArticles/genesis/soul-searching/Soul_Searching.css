@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "MyFont";
+  src: url("./VT323-Regular.ttf") format("truetype");
+}
+
+.soul-searching {
+  background-color: #000000;
+  color: white;
+  font-size: 20px;
+  min-height: 650vh;
+  margin: 0;
+  font-family: "MyFont";
+  text-shadow: 0 0 5px #7bddd8;
+}
+
+.soul-searching text {
+  font-family: "MyFont";
+}
