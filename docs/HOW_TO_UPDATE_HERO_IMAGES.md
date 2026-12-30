@@ -1,28 +1,28 @@
-# How to Update Hero Images
+# Updating Hero Images
 
-The Hero Section on the homepage dynamically loads images from `src/assets/heroImages/` based on configured groups. This allows you to easily switch between different sets of hero images for each new issue or promo.
-
-## Step 1: Add Your Images
-
-1. Navigate to the `src/assets/heroImages/` directory in your project.
-2. Create a new folder for your specific issue or group (e.g., `andscene`, `valentines`, etc.).
-3. Place all your hero background images into this new folder. 
-   - _Note: Supported formats include `.jpg`, `.jpeg`, `.png`, and `.svg`._
-
-## Step 2: Update the Configuration
-
-1. Open the file located at `src/data/hero-config.json`.
-2. Update the `activeGroup` value to identically match the name of the folder you created in Step 1.
-
-```json
-{
-  "activeGroup": "andscene"
-}
-```
+The homepage `HeroSection` automatically pulls Cloudflare CDN image URLs from the `media.js` manifests generated inside `src/components/IssueArticles/<issue>/<article>/media.js`.
 
 ## How It Works
 
-- The `HeroSection` component uses Vite's `import.meta.glob` tool to recursively discover every image living inside `src/assets/heroImages`.
-- Based on `hero-config.json`, the hero logic filters out images that don't belong to the `activeGroup`'s subfolder path.
-- The homepage will then automatically cycle randomly through ONLY the active group's images.
-- If you ever need to cycle through **all** images simultaneously regardless of their folder, simply change `"activeGroup"` to `"all"` or `""` in the config file.
+- `src/utils/heroMedia.js` uses Vite's `import.meta.glob` to discover every `src/components/IssueArticles/*/*/media.js` file at build and dev time.
+- When a team member runs `pnpm upload:media <issue> <article>` (or `pnpm media:manifest <issue> <article>`), the new or updated `media.js` file is picked up automatically with no manual list updates required.
+- Only image URLs (`.webp`, `.jpg`, `.jpeg`, `.png`, `.avif`) are included, so audio/video/SVG assets in `media.js` are skipped automatically.
+- `src/data/hero-config.json` controls which issue's manifests are active.
+
+## Switching the Active Issue
+
+Open `src/data/hero-config.json` and set `activeGroup` to the issue folder name (for example `"genesis"`), or `"all"` to pull from every issue's `media.js` files:
+
+```json
+{
+  "activeGroup": "genesis",
+  "excludeArticles": [],
+  "excludeUrls": []
+}
+```
+
+## Excluding Specific Articles or Photos
+
+- Add an article slug (e.g. `"ultima"` or `"genesis/ultima"`) to `excludeArticles` in `src/data/hero-config.json` to keep that article's images out of the hero rotation.
+- Add individual CDN URLs to `excludeUrls` to skip specific images.
+- Older issues without `media.js` files (such as `"andscene"`) can still be served via the `cdnImages` map in `src/data/hero-config.json`.

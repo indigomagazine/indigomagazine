@@ -28,6 +28,7 @@ import { Route as IssuesReminiscenceRouteImport } from './routes/Issues/reminisc
 import { Route as IssuesNotRouteImport } from './routes/Issues/not'
 import { Route as IssuesKismetRouteImport } from './routes/Issues/kismet'
 import { Route as IssuesGenesisRouteImport } from './routes/Issues/genesis'
+import { Route as IssuesClassicRouteImport } from './routes/Issues/classic'
 import { Route as IssuesAndsceneRouteImport } from './routes/Issues/andscene'
 import { Route as IssuesSerialIndexRouteImport } from './routes/Issues/serial/index'
 import { Route as IssuesGenesisIndexRouteImport } from './routes/Issues/genesis/index'
@@ -145,6 +146,11 @@ const IssuesKismetRoute = IssuesKismetRouteImport.update({
 const IssuesGenesisRoute = IssuesGenesisRouteImport.update({
   id: '/Issues/genesis',
   path: '/Issues/genesis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IssuesClassicRoute = IssuesClassicRouteImport.update({
+  id: '/Issues/classic',
+  path: '/Issues/classic',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IssuesAndsceneRoute = IssuesAndsceneRouteImport.update({
@@ -281,6 +287,7 @@ export interface FileRoutesByFullPath {
   '/slideshow': typeof SlideshowRouteWithChildren
   '/visual-arts': typeof VisualArtsRoute
   '/Issues/andscene': typeof IssuesAndsceneRouteWithChildren
+  '/Issues/classic': typeof IssuesClassicRoute
   '/Issues/genesis': typeof IssuesGenesisRouteWithChildren
   '/Issues/kismet': typeof IssuesKismetRoute
   '/Issues/not': typeof IssuesNotRoute
@@ -324,6 +331,7 @@ export interface FileRoutesByTo {
   '/quiz': typeof QuizRoute
   '/slideshow': typeof SlideshowRouteWithChildren
   '/visual-arts': typeof VisualArtsRoute
+  '/Issues/classic': typeof IssuesClassicRoute
   '/Issues/kismet': typeof IssuesKismetRoute
   '/Issues/not': typeof IssuesNotRoute
   '/Issues/reminiscence': typeof IssuesReminiscenceRoute
@@ -367,6 +375,7 @@ export interface FileRoutesById {
   '/slideshow': typeof SlideshowRouteWithChildren
   '/visual-arts': typeof VisualArtsRoute
   '/Issues/andscene': typeof IssuesAndsceneRouteWithChildren
+  '/Issues/classic': typeof IssuesClassicRoute
   '/Issues/genesis': typeof IssuesGenesisRouteWithChildren
   '/Issues/kismet': typeof IssuesKismetRoute
   '/Issues/not': typeof IssuesNotRoute
@@ -413,6 +422,7 @@ export interface FileRouteTypes {
     | '/slideshow'
     | '/visual-arts'
     | '/Issues/andscene'
+    | '/Issues/classic'
     | '/Issues/genesis'
     | '/Issues/kismet'
     | '/Issues/not'
@@ -456,6 +466,7 @@ export interface FileRouteTypes {
     | '/quiz'
     | '/slideshow'
     | '/visual-arts'
+    | '/Issues/classic'
     | '/Issues/kismet'
     | '/Issues/not'
     | '/Issues/reminiscence'
@@ -498,6 +509,7 @@ export interface FileRouteTypes {
     | '/slideshow'
     | '/visual-arts'
     | '/Issues/andscene'
+    | '/Issues/classic'
     | '/Issues/genesis'
     | '/Issues/kismet'
     | '/Issues/not'
@@ -543,6 +555,7 @@ export interface RootRouteChildren {
   SlideshowRoute: typeof SlideshowRouteWithChildren
   VisualArtsRoute: typeof VisualArtsRoute
   IssuesAndsceneRoute: typeof IssuesAndsceneRouteWithChildren
+  IssuesClassicRoute: typeof IssuesClassicRoute
   IssuesGenesisRoute: typeof IssuesGenesisRouteWithChildren
   IssuesKismetRoute: typeof IssuesKismetRoute
   IssuesNotRoute: typeof IssuesNotRoute
@@ -688,6 +701,13 @@ declare module '@tanstack/react-router' {
       path: '/Issues/genesis'
       fullPath: '/Issues/genesis'
       preLoaderRoute: typeof IssuesGenesisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/Issues/classic': {
+      id: '/Issues/classic'
+      path: '/Issues/classic'
+      fullPath: '/Issues/classic'
+      preLoaderRoute: typeof IssuesClassicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/Issues/andscene': {
@@ -950,6 +970,7 @@ const rootRouteChildren: RootRouteChildren = {
   SlideshowRoute: SlideshowRouteWithChildren,
   VisualArtsRoute: VisualArtsRoute,
   IssuesAndsceneRoute: IssuesAndsceneRouteWithChildren,
+  IssuesClassicRoute: IssuesClassicRoute,
   IssuesGenesisRoute: IssuesGenesisRouteWithChildren,
   IssuesKismetRoute: IssuesKismetRoute,
   IssuesNotRoute: IssuesNotRoute,

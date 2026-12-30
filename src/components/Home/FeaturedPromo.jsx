@@ -5,6 +5,7 @@ import IssueCard from '../IssueArticles/shared/IssueCard';
 import articlesData from '../../data/articles/articles-summary.json';
 import featuredPromoConfig from '../../data/featured-promo.json';
 import andSceneItems from '../../data/issues/andScene';
+import genesisItems from '../../data/issues/genesis';
 export const FeaturedPromo = ({ theme }) => {
     const navigate = useNavigate();
     const sectionRef = useRef(null);
@@ -68,7 +69,7 @@ export const FeaturedPromo = ({ theme }) => {
 
             case 'issue': {
                 // Render the most recent And Scene item (top of array)
-                const postToRender = andSceneItems[0];
+                const postToRender = genesisItems[0];
 
                 return (
                     <section ref={sectionRef} className={`quiz-promo-section ${isVisible ? 'is-visible' : ''}`} style={{ paddingBottom: '2rem' }}>

@@ -1,5 +1,7 @@
 {
-    "activeGroup": "andscene",
+    "activeGroup": "genesis",
+    "excludeArticles": [],
+    "excludeUrls": [],
     "cdnImages": {
         "andscene": [
     "https://cdn.indigomagazinetx.com/articlephotos/andscene/limerence/emma_tarot.jpg",

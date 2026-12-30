@@ -1,54 +1,9 @@
 import { useState, useEffect } from "react";
 import heroTitleSrc from "../../assets/logos/HeroTitle.svg";
 import heroConfig from "../../data/hero-config.json";
+import { getHeroImages } from "../../utils/heroMedia";
 
-// Import all hero images dynamically using Vite
-const allHeroImagesMap = import.meta.glob("../../assets/heroImages/**/*.{png,jpg,jpeg,JPG,PNG}", { eager: true });
-
-// Filter images based on the active group defined in config
-const getActiveHeroImages = () => {
-    const activeGroup = (heroConfig.activeGroup || "default").toLowerCase();
-    let activeImages = [];
-
-    for (const path in allHeroImagesMap) {
-        // Determine whether to use group subfolders (all, or specific group)
-        if (activeGroup === "all" || path.toLowerCase().includes(`/heroImages/${activeGroup}/`.toLowerCase())) {
-            const mod = allHeroImagesMap[path];
-            activeImages.push(mod.default || mod);
-        }
-    }
-
-    // If the folder was misnamed or empty, fallback to ALL images so the hero isn't a blank void
-    if (activeImages.length === 0) {
-        for (const path in allHeroImagesMap) {
-            const mod = allHeroImagesMap[path];
-            activeImages.push(mod.default || mod);
-        }
-    }
-
-    // Support CDN images configured via src/data/hero-config.json.
-    // heroConfig.cdnImages can be:
-    // - an array of URLs (applies regardless of group)
-    // - an object mapping groupName -> array of URLs (e.g. { "andscene": ["https://...jpg"] })
-    try {
-        const cdn = heroConfig.cdnImages;
-        if (Array.isArray(cdn)) {
-            // global CDN list
-            cdn.forEach((u) => { if (u) activeImages.push(u); });
-        } else if (cdn && typeof cdn === 'object') {
-            const groupList = cdn[activeGroup];
-            if (Array.isArray(groupList)) {
-                groupList.forEach((u) => { if (u) activeImages.push(u); });
-            }
-        }
-    } catch (e) {
-        console.warn('HeroSection: failed to read cdnImages from hero-config', e);
-    }
-
-    return activeImages;
-};
-
-const HERO_IMAGES = getActiveHeroImages();
+const HERO_IMAGES = getHeroImages(heroConfig);
 
 const HeroSection = () => {
     const [heroImage, setHeroImage] = useState(null);

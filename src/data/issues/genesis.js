@@ -32,16 +32,6 @@ export const genesisItems = [
       to: "/Issues/genesis/ultima",
       coverPos: "center center",
     },
-    {
-      id: "genesis-sample",
-      title: "Sample",
-      description: "Genesis Issue",
-      // Local placeholder cover image until a Genesis cover is uploaded to the CDN
-      image: "/assets/articles/trio2.JPG",
-      path: "/Issues/genesis/genesisArticle",
-      to: "/Issues/genesis/genesisArticle",
-      coverPos: "center center",
-    },
 ];
 
 export default genesisItems;
