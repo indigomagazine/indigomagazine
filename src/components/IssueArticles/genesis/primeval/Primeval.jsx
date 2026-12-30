@@ -116,8 +116,8 @@ export default function Primeval() {
             <Photobooth />
           </div>
           <section id="the-issue" aria-labelledby="poem-title" className="relative isolate mt-8 scroll-mt-5 px-5 pt-12 pb-14 text-center sm:mt-16 sm:pt-16 sm:pb-20">
-            <PrimevalBackdrop poem /><h3 id="poem-title" className="sr-only">The poem</h3><p aria-hidden="true" className="mb-5 text-xl tracking-[0.3em] text-tide">✦ ✧ ✦</p>
-            <div className="mx-auto max-w-[40rem] text-[clamp(1.25rem,3.5vw,2rem)] leading-[1.7] italic sm:leading-[1.9]">{POEM.map((line) => <p key={line}>{line}</p>)}</div><p aria-hidden="true" className="mt-6 text-xl tracking-[0.3em] text-tide">✦ ✧ ✦</p>
+            <PrimevalBackdrop poem /><h3 id="poem-title" className="sr-only">The poem</h3><p aria-hidden="true" className="mb-5 text-xl tracking-[0.3em] text-[#5c3e2e]">✦ ✧ ✦</p>
+            <div className="mx-auto max-w-[40rem] text-[clamp(1.25rem,3.5vw,2rem)] leading-[1.7] italic sm:leading-[1.9]">{POEM.map((line) => <p key={line}>{line}</p>)}</div><p aria-hidden="true" className="mt-6 text-xl tracking-[0.3em] text-[#5c3e2e]">✦ ✧ ✦</p>
           </section>
         </section>
       </main>

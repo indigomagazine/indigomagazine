@@ -4,7 +4,7 @@ const PHOTO_COUNT = 3;
 const PHOTO_WIDTH = 640;
 const PHOTO_HEIGHT = 480;
 const PRIMARY_STYLE = "inline-flex min-h-11 items-center justify-center px-5 py-2 text-base focus-visible:outline-ink disabled:cursor-wait";
-const SECONDARY_STYLE = "inline-flex min-h-11 items-center px-3 py-2 text-base text-ink underline-offset-4 hover:underline";
+const SECONDARY_STYLE = "inline-flex min-h-11 items-center justify-center bg-[#5c3e2e] px-3 py-2 text-base text-paper hover:bg-[#493022] focus-visible:outline-ink disabled:cursor-wait";
 
 function releaseCamera(stream) {
   stream?.getTracks().forEach((track) => track.stop());
@@ -18,7 +18,7 @@ async function createStrip(photos) {
   const margin = 36;
   const gap = 18;
   const header = 108;
-  const footer = 86;
+  const footer = 108;
   canvas.width = PHOTO_WIDTH + margin * 2;
   canvas.height = header + PHOTO_HEIGHT * photos.length + gap * (photos.length - 1) + footer;
   await document.fonts.load('italic 52px "IM Fell English"');
@@ -29,7 +29,7 @@ async function createStrip(photos) {
   context.textBaseline = "middle";
   context.fillStyle = "#383627";
   context.font = 'italic 52px "IM Fell English", Georgia, serif';
-  context.fillText("genesis", canvas.width / 2, header / 2);
+  context.fillText("primeval", canvas.width / 2, header / 2);
 
   for (const [index, src] of photos.entries()) {
     const image = new Image();
@@ -39,8 +39,8 @@ async function createStrip(photos) {
   }
 
   context.fillStyle = "#5c3e2e";
-  context.font = '23px "IM Fell English", Georgia, serif';
-  context.fillText("Indigo Magazine", canvas.width / 2, canvas.height - footer / 2);
+  context.font = 'italic 52px "IM Fell English", Georgia, serif';
+  context.fillText("indigo magazine", canvas.width / 2, canvas.height - footer / 2);
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Image export failed"))), "image/png");
   });
@@ -184,20 +184,20 @@ export default function Photobooth() {
             <button
               ref={primary}
               type="button"
-              className={`${PRIMARY_STYLE} ${complete || mode === "live" ? "bg-tide text-paper hover:bg-ink" : "bg-[#5c3e2e] text-paper hover:bg-[#493022]"}`}
+              className={`${PRIMARY_STYLE} bg-[#5c3e2e] text-paper hover:bg-[#493022]`}
               disabled={mode === "starting" || saving}
               onClick={complete ? downloadStrip : mode === "live" ? takePhoto : startCamera}
             >
-              {saving ? "Preparing strip…" : complete ? "Download strip" : mode === "live" ? `Take photo ${photos.length + 1}` : mode === "starting" ? "starting camera…" : "start camera"}
+              {saving ? "preparing strip…" : complete ? "download strip" : mode === "live" ? `take photo ${photos.length + 1}` : mode === "starting" ? "starting camera…" : "start camera"}
             </button>
-            {mode === "live" && <button type="button" className={SECONDARY_STYLE} onClick={() => { stopCamera(); primary.current?.focus(); }}>Turn off camera</button>}
-            {photos.length > 0 && <button type="button" className={SECONDARY_STYLE} disabled={saving || mode === "starting"} onClick={() => { setPhotos([]); setNotice(""); primary.current?.focus(); }}>Clear photos</button>}
+            {mode === "live" && <button type="button" className={SECONDARY_STYLE} onClick={() => { stopCamera(); primary.current?.focus(); }}>turn off camera</button>}
+            {photos.length > 0 && <button type="button" className={SECONDARY_STYLE} disabled={saving || mode === "starting"} onClick={() => { setPhotos([]); setNotice(""); primary.current?.focus(); }}>clear photos</button>}
           </div>
           <p role="status" className="mt-2 min-h-5 text-sm leading-relaxed text-[#5c3e2e]">{notice || `${photos.length} of ${PHOTO_COUNT} photos taken`}</p>
         </div>
 
         <figure className="bg-paper p-3 text-center shadow-[0_5px_18px_#5946272b] sm:mt-3 sm:rotate-2">
-          <figcaption className="mb-2 text-2xl leading-none italic">genesis</figcaption>
+          <figcaption className="mb-2 w-full text-center text-2xl leading-none italic">primeval</figcaption>
           <ol role="list" aria-label="Photo strip preview" className="grid grid-cols-3 gap-1.5 sm:grid-cols-1">
             {Array.from({ length: PHOTO_COUNT }, (_, index) => (
               <li key={index} className="grid aspect-[4/3] min-w-0 place-items-center overflow-hidden bg-[#e1d5b9] text-sm text-ink">
@@ -205,7 +205,7 @@ export default function Photobooth() {
               </li>
             ))}
           </ol>
-          <p className="mt-2 text-sm text-[#5c3e2e]">Indigo Magazine</p>
+          <p className="mt-2 text-2xl leading-none italic text-[#5c3e2e]">indigo magazine</p>
         </figure>
       </div>
     </section>
