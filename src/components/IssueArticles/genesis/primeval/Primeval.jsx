@@ -84,7 +84,7 @@ function Cover() {
   return (
     <section aria-labelledby="issue-title" className="-mx-5 sm:-mx-10 lg:-mx-14">
       <h1 id="issue-title" className="sr-only">Genesis</h1>
-      <div className="relative mx-auto aspect-[560/740] max-w-[1220px] text-[#36271c] sm:aspect-[1120/700]">
+      <div className="relative mx-auto aspect-[560/740] w-full text-[#36271c] sm:aspect-[1120/700]">
         <CoverArtwork narrow onImageError={() => setImageFailed(true)} />
         <CoverArtwork onImageError={() => setImageFailed(true)} />
         {imageFailed && <p className="absolute inset-x-0 bottom-20 mx-auto w-fit bg-paper px-3 py-2 text-sm text-ink">Cover photograph unavailable</p>}
