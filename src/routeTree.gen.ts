@@ -43,6 +43,7 @@ import { Route as IssuesSerialCovetRouteImport } from './routes/Issues/serial/co
 import { Route as IssuesSerialAnumberoutofplaceRouteImport } from './routes/Issues/serial/anumberoutofplace'
 import { Route as IssuesGenesisUltimaRouteImport } from './routes/Issues/genesis/ultima'
 import { Route as IssuesGenesisSoulSearchingRouteImport } from './routes/Issues/genesis/soul-searching'
+import { Route as IssuesGenesisPrimevalRouteImport } from './routes/Issues/genesis/primeval'
 import { Route as IssuesGenesisGenesisArticleRouteImport } from './routes/Issues/genesis/genesisArticle'
 import { Route as IssuesAndsceneUnboxedRouteImport } from './routes/Issues/andscene/unboxed'
 import { Route as IssuesAndsceneRuminatingchimeraRouteImport } from './routes/Issues/andscene/ruminatingchimera'
@@ -227,6 +228,11 @@ const IssuesGenesisSoulSearchingRoute =
     path: '/soul-searching',
     getParentRoute: () => IssuesGenesisRoute,
   } as any)
+const IssuesGenesisPrimevalRoute = IssuesGenesisPrimevalRouteImport.update({
+  id: '/primeval',
+  path: '/primeval',
+  getParentRoute: () => IssuesGenesisRoute,
+} as any)
 const IssuesGenesisGenesisArticleRoute =
   IssuesGenesisGenesisArticleRouteImport.update({
     id: '/genesisArticle',
@@ -300,6 +306,7 @@ export interface FileRoutesByFullPath {
   '/Issues/andscene/ruminatingchimera': typeof IssuesAndsceneRuminatingchimeraRoute
   '/Issues/andscene/unboxed': typeof IssuesAndsceneUnboxedRoute
   '/Issues/genesis/genesisArticle': typeof IssuesGenesisGenesisArticleRoute
+  '/Issues/genesis/primeval': typeof IssuesGenesisPrimevalRoute
   '/Issues/genesis/soul-searching': typeof IssuesGenesisSoulSearchingRoute
   '/Issues/genesis/ultima': typeof IssuesGenesisUltimaRoute
   '/Issues/serial/anumberoutofplace': typeof IssuesSerialAnumberoutofplaceRoute
@@ -341,6 +348,7 @@ export interface FileRoutesByTo {
   '/Issues/andscene/ruminatingchimera': typeof IssuesAndsceneRuminatingchimeraRoute
   '/Issues/andscene/unboxed': typeof IssuesAndsceneUnboxedRoute
   '/Issues/genesis/genesisArticle': typeof IssuesGenesisGenesisArticleRoute
+  '/Issues/genesis/primeval': typeof IssuesGenesisPrimevalRoute
   '/Issues/genesis/soul-searching': typeof IssuesGenesisSoulSearchingRoute
   '/Issues/genesis/ultima': typeof IssuesGenesisUltimaRoute
   '/Issues/serial/anumberoutofplace': typeof IssuesSerialAnumberoutofplaceRoute
@@ -386,6 +394,7 @@ export interface FileRoutesById {
   '/Issues/andscene/ruminatingchimera': typeof IssuesAndsceneRuminatingchimeraRoute
   '/Issues/andscene/unboxed': typeof IssuesAndsceneUnboxedRoute
   '/Issues/genesis/genesisArticle': typeof IssuesGenesisGenesisArticleRoute
+  '/Issues/genesis/primeval': typeof IssuesGenesisPrimevalRoute
   '/Issues/genesis/soul-searching': typeof IssuesGenesisSoulSearchingRoute
   '/Issues/genesis/ultima': typeof IssuesGenesisUltimaRoute
   '/Issues/serial/anumberoutofplace': typeof IssuesSerialAnumberoutofplaceRoute
@@ -432,6 +441,7 @@ export interface FileRouteTypes {
     | '/Issues/andscene/ruminatingchimera'
     | '/Issues/andscene/unboxed'
     | '/Issues/genesis/genesisArticle'
+    | '/Issues/genesis/primeval'
     | '/Issues/genesis/soul-searching'
     | '/Issues/genesis/ultima'
     | '/Issues/serial/anumberoutofplace'
@@ -473,6 +483,7 @@ export interface FileRouteTypes {
     | '/Issues/andscene/ruminatingchimera'
     | '/Issues/andscene/unboxed'
     | '/Issues/genesis/genesisArticle'
+    | '/Issues/genesis/primeval'
     | '/Issues/genesis/soul-searching'
     | '/Issues/genesis/ultima'
     | '/Issues/serial/anumberoutofplace'
@@ -517,6 +528,7 @@ export interface FileRouteTypes {
     | '/Issues/andscene/ruminatingchimera'
     | '/Issues/andscene/unboxed'
     | '/Issues/genesis/genesisArticle'
+    | '/Issues/genesis/primeval'
     | '/Issues/genesis/soul-searching'
     | '/Issues/genesis/ultima'
     | '/Issues/serial/anumberoutofplace'
@@ -795,6 +807,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IssuesGenesisSoulSearchingRouteImport
       parentRoute: typeof IssuesGenesisRoute
     }
+    '/Issues/genesis/primeval': {
+      id: '/Issues/genesis/primeval'
+      path: '/primeval'
+      fullPath: '/Issues/genesis/primeval'
+      preLoaderRoute: typeof IssuesGenesisPrimevalRouteImport
+      parentRoute: typeof IssuesGenesisRoute
+    }
     '/Issues/genesis/genesisArticle': {
       id: '/Issues/genesis/genesisArticle'
       path: '/genesisArticle'
@@ -894,6 +913,7 @@ const IssuesAndsceneRouteWithChildren = IssuesAndsceneRoute._addFileChildren(
 
 interface IssuesGenesisRouteChildren {
   IssuesGenesisGenesisArticleRoute: typeof IssuesGenesisGenesisArticleRoute
+  IssuesGenesisPrimevalRoute: typeof IssuesGenesisPrimevalRoute
   IssuesGenesisSoulSearchingRoute: typeof IssuesGenesisSoulSearchingRoute
   IssuesGenesisUltimaRoute: typeof IssuesGenesisUltimaRoute
   IssuesGenesisIndexRoute: typeof IssuesGenesisIndexRoute
@@ -901,6 +921,7 @@ interface IssuesGenesisRouteChildren {
 
 const IssuesGenesisRouteChildren: IssuesGenesisRouteChildren = {
   IssuesGenesisGenesisArticleRoute: IssuesGenesisGenesisArticleRoute,
+  IssuesGenesisPrimevalRoute: IssuesGenesisPrimevalRoute,
   IssuesGenesisSoulSearchingRoute: IssuesGenesisSoulSearchingRoute,
   IssuesGenesisUltimaRoute: IssuesGenesisUltimaRoute,
   IssuesGenesisIndexRoute: IssuesGenesisIndexRoute,

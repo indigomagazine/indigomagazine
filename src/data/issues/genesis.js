@@ -14,7 +14,16 @@ export const genesisItems = [
       coverPos: "center center",
     }
     */
-   {
+    {
+      id: "primeval",
+      title: "Primeval",
+      description: "Genesis Issue",
+      image: "https://cdn.indigomagazinetx.com/articlephotos/genesis/primeval/cover.webp",
+      path: "/Issues/genesis/primeval",
+      to: "/Issues/genesis/primeval",
+      coverPos: "center center",
+    },
+    {
   id: "soul-searching",
   title: "Soul Searching",
   description: "Genesis Issue",
