@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import Photobooth from "./Photobooth";
 
 const POEM = [
   "Locusts leaching oceans bellow",
@@ -32,12 +33,12 @@ function Plate({ index, className = "", blend = false }) {
   );
 }
 
-function PrimevalBackdrop({ poem = false }) {
+function PrimevalBackdrop({ poem = false, booth = false }) {
   const [failed, setFailed] = useState(false);
   return (
     <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden bg-[#e7dcc2] ${poem ? "bottom-0" : "-bottom-16 [mask-image:linear-gradient(to_bottom,transparent,black_8rem,black_calc(100%_-_7rem),#000c_calc(100%_-_3rem),transparent)] sm:-bottom-28"}`}>
-      {!failed && <img src="/images/primeval-texture.webp" alt="" width="1350" height="1080" loading="lazy" onError={() => setFailed(true)} className={`h-full w-full object-cover ${poem ? "object-[center_64%]" : "object-[center_43%]"}`} />}
-      <div className={`absolute inset-0 ${poem ? "bg-[linear-gradient(180deg,#e7dcc2_0%,transparent_20%,transparent_80%,#e7dcc2_100%),radial-gradient(ellipse_at_center,#f1e8d4f7_0%,#f1e8d4e8_52%,#f1e8d46b_100%)]" : "bg-[linear-gradient(180deg,#f1e8d46b_0%,#f1e8d424_42%,#e7dcc253_84%,#e7dcc292_100%)]"}`} />
+      {!failed && <img src="/images/primeval-texture.webp" alt="" width="1350" height="1080" loading="lazy" onError={() => setFailed(true)} className={`h-full w-full object-cover ${poem ? "object-[center_64%]" : booth ? "object-[center_58%]" : "object-[center_43%]"}`} />}
+      <div className={`absolute inset-0 ${poem ? "bg-[linear-gradient(180deg,#e7dcc2_0%,transparent_20%,transparent_80%,#e7dcc2_100%),radial-gradient(ellipse_at_center,#f1e8d4f7_0%,#f1e8d4e8_52%,#f1e8d46b_100%)]" : booth ? "bg-[radial-gradient(ellipse_at_center,#f1e8d4e8_10%,#f1e8d4bd_57%,#e7dcc28c_100%)]" : "bg-[linear-gradient(180deg,#f1e8d46b_0%,#f1e8d424_42%,#e7dcc253_84%,#e7dcc292_100%)]"}`} />
     </div>
   );
 }
@@ -109,6 +110,10 @@ export default function Primeval() {
             <div className="mx-auto grid max-w-[68rem] items-center gap-4 px-6 sm:grid-cols-[.8fr_1.2fr] sm:gap-2 sm:px-10">
               <Plate index={3} blend className="sm:order-2 sm:mt-10 sm:translate-y-6" /><Plate index={2} className="w-3/4 translate-y-2 justify-self-center sm:w-full sm:translate-y-0" />
             </div>
+          </div>
+          <div className="relative isolate z-20">
+            <PrimevalBackdrop booth />
+            <Photobooth />
           </div>
           <section id="the-issue" aria-labelledby="poem-title" className="relative isolate mt-8 scroll-mt-5 px-5 pt-12 pb-14 text-center sm:mt-16 sm:pt-16 sm:pb-20">
             <PrimevalBackdrop poem /><h3 id="poem-title" className="sr-only">The poem</h3><p aria-hidden="true" className="mb-5 text-xl tracking-[0.3em] text-tide">✦ ✧ ✦</p>
