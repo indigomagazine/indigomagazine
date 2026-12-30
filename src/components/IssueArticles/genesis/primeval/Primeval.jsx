@@ -104,9 +104,10 @@ export default function Primeval() {
           <svg aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-[0.16] mix-blend-soft-light [mask-image:linear-gradient(to_bottom,transparent,black_8rem)]"><defs><filter id="primeval-grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch" /></filter><pattern id="primeval-grain-tile" width="160" height="160" patternUnits="userSpaceOnUse"><rect width="160" height="160" filter="url(#primeval-grain)" /></pattern></defs><rect width="100%" height="100%" fill="url(#primeval-grain-tile)" /></svg>
           <div className="relative isolate z-10 pt-12 sm:pt-20">
             <PrimevalBackdrop />
-            <h2 id="photo-title" className="mx-auto mb-8 w-[min(78%,34rem)] text-center sm:mb-12">
+            <h2 id="photo-title" className="mx-auto mb-3 w-[min(78%,34rem)] text-center">
               {titleFailed ? <span className="font-primeval text-5xl italic sm:text-7xl">Primeval</span> : <img src="/images/primeval-lettering.png" alt="Primeval" width="918" height="282" onError={() => setTitleFailed(true)} className="mx-auto block h-auto w-full drop-shadow-[0_1px_9px_#f1e8d4cc]" />}
             </h2>
+            <p className="mb-8 text-center text-base italic text-[#5c3e2e] sm:mb-12 sm:text-lg">an issue about beginnings, nature, and the wild</p>
             <div className="mx-auto grid max-w-[68rem] items-center gap-4 px-6 sm:grid-cols-[.8fr_1.2fr] sm:gap-2 sm:px-10">
               <Plate index={3} blend className="sm:order-2 sm:mt-10 sm:translate-y-6" /><Plate index={2} className="w-3/4 translate-y-2 justify-self-center sm:w-full sm:translate-y-0" />
             </div>
