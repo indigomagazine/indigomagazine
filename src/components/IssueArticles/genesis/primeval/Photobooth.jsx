@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 const PHOTO_COUNT = 3;
 const PHOTO_WIDTH = 640;
 const PHOTO_HEIGHT = 480;
-const PRIMARY_STYLE = "inline-flex min-h-11 items-center justify-center px-5 py-2 text-base focus-visible:outline-ink disabled:cursor-wait";
-const SECONDARY_STYLE = "inline-flex min-h-11 items-center justify-center bg-[#5c3e2e] px-3 py-2 text-base text-paper hover:bg-[#493022] focus-visible:outline-ink disabled:cursor-wait";
+const PRIMARY_STYLE = "inline-flex min-h-11 items-center justify-center rounded-sm bg-[#5c3e2e]/45 px-6 py-2 text-base text-paper transition-colors hover:bg-[#5c3e2e]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c3e2e] disabled:cursor-wait disabled:opacity-60";
+const SECONDARY_STYLE = "inline-flex min-h-11 items-center justify-center rounded-sm bg-[#f1e8d4]/45 px-4 py-2 text-base text-[#493022] transition-colors hover:bg-[#f1e8d4]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5c3e2e] disabled:cursor-wait disabled:opacity-60";
 
 function releaseCamera(stream) {
   stream?.getTracks().forEach((track) => track.stop());
@@ -171,12 +171,7 @@ export default function Photobooth() {
             <video ref={video} muted playsInline aria-hidden="true" className={`absolute inset-0 size-full -scale-x-100 object-cover ${mode === "live" ? "" : "invisible"}`} />
             {mode !== "live" && (
               <div className="absolute inset-0 grid content-center justify-items-center gap-3 bg-cover bg-center p-5 text-center text-ink [background-image:radial-gradient(ellipse_at_center,#f1e8d4f0_14%,#e7dcc2c9_62%,#d9c9a893),url(/images/primeval-texture.webp)]">
-                <svg aria-hidden="true" viewBox="0 0 96 76" fill="none" className="w-16 sm:w-20">
-                  <path d="M12 9v12m0-12h12m60 0v12m0-12H72M12 67V55m0 12h12m60 0V55m0 12H72M32 24l5-7h22l5 7h8a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5V29a5 5 0 0 1 5-5h8Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="48" cy="41" r="12" stroke="currentColor" strokeWidth="1.5" />
-                  <circle cx="68" cy="31" r="2" fill="currentColor" />
-                </svg>
-                <p className="text-base italic">{mode === "starting" ? "Waiting for camera permission" : complete ? "Your strip is complete" : "Camera off"}</p>
+                <p className="text-xl italic sm:text-2xl">{mode === "starting" ? "waiting for camera permission" : complete ? "Your strip is complete" : "camera off"}</p>
               </div>
             )}
           </div>
@@ -184,7 +179,7 @@ export default function Photobooth() {
             <button
               ref={primary}
               type="button"
-              className={`${PRIMARY_STYLE} bg-[#5c3e2e] text-paper hover:bg-[#493022]`}
+              className={PRIMARY_STYLE}
               disabled={mode === "starting" || saving}
               onClick={complete ? downloadStrip : mode === "live" ? takePhoto : startCamera}
             >
